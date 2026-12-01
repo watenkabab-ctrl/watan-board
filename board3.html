@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<script>(function(){var u=new URL(location.href);var t=parseInt(u.searchParams.get('t')||0);if(Date.now()-t>10000){u.searchParams.set('t',Date.now());location.replace(u.toString());}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
@@ -14,9 +13,9 @@
 <link rel="preload" as="image" href="images/Loobia_v1.png">
 <link rel="preload" as="image" href="images/Qorma.png">
 <link rel="preload" as="image" href="images/Bamya_Okra.png">
-<link rel="preload" as="image" href="images/Sabzi_Palak.png">
+<link rel="preload" as="image" href="images/Sabzi_Palak_Spinat_v1.png">
 <link rel="preload" as="image" href="images/Chicken_Jalfrezi_v1.png">
-<link rel="preload" as="image" href="images/Reis_Beilage_Kabuli_v1.png">
+<link rel="preload" as="image" href="images/Reis_Beilage_Kabuli_v1.JPG">
 <link rel="preload" as="image" href="images/Beryani_Palau.png">
 <link rel="preload" as="image" href="images/Molong_Palau.png">
 <link rel="preload" as="image" href="images/Mahicha_Palau_v1.png">
@@ -133,7 +132,7 @@ body{font-family:"Raleway",system-ui,sans-serif;color:var(--cream);cursor:none;
 .item .pic img{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:contain;
   object-position:center bottom;z-index:1;
   -webkit-filter:drop-shadow(0 6px 18px rgba(0,0,0,.70));filter:drop-shadow(0 6px 18px rgba(0,0,0,.70));
-  -webkit-transform:scale(var(--imgsz,1.24)) translateZ(0);transform:scale(var(--imgsz,1.24)) translateZ(0);
+  -webkit-transform:scale(1.08) translateZ(0);transform:scale(1.08) translateZ(0);
   image-rendering:-webkit-optimize-contrast;image-rendering:high-quality}
 .item .pic .emo{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:11vh;z-index:1}
 .item .pic .nr{position:absolute;top:.32vh;left:.28vw;z-index:3;
@@ -215,11 +214,11 @@ const SLIDES=[
         {n:"Loobia",nr:"46",p:"7",d:"Bohnen-Eintopf · Tomatensauce · Gewürze",img:"Loobia_v1.png",e:"🫘",imgsz:2.67},
         {n:"Qorma",nr:"48",p:"9",d:"Fleisch-Eintopf · Zwiebeln · Gewürze",img:"Qorma.png",e:"🍲",imgsz:1.60},
         {n:"Bamya (Okra)",nr:"50",p:"10",d:"Okra · Tomatensauce · Lammfleisch",img:"Bamya_Okra.png",e:"🍲",imgsz:1.60},
-        {n:"Sabzi Palak",nr:"47",p:"9",d:"Spinat · Gewürze · frische Kräuter",img:"Sabzi_Palak.png",e:"🌿",imgsz:1.60},
+        {n:"Sabzi Palak",nr:"47",p:"9",d:"Spinat · Gewürze · frische Kräuter",img:"Sabzi_Palak_Spinat_v1.png",e:"🌿",imgsz:1.60},
         {n:"Chicken Jalfrezi",nr:"49",p:"10",d:"Hähnchen · Paprika · Zwiebeln · Gewürze",img:"Chicken_Jalfrezi_v1.png",e:"🍗",imgsz:2.67},
       ]},
       {t:"Palau &amp; Mantu",items:[
-        {n:"Kabuli Palau",nr:"40",p:"9",d:"Basmati-Reis · Karotten · Rosinen · Lamm",img:"Reis_Beilage_Kabuli_v1.png",e:"🍚",imgsz:2.59},
+        {n:"Kabuli Palau",nr:"40",p:"9",d:"Basmati-Reis · Karotten · Rosinen · Lamm",img:"Reis_Beilage_Kabuli_v1.JPG",e:"🍚",imgsz:2.59},
         {n:"Beryani Palau",nr:"41",p:"10",d:"Gewürzreis · Lamm · Kräuter",img:"Beryani_Palau.png",e:"🍚",imgsz:1.53},
         {n:"Molong Palau",nr:"44",p:"30",d:"Kalbshaxe · Gewürzreis · Karotten · Rosinen · für 3 Pers.",img:"Molong_Palau.png",e:"🍚",imgsz:1.49},
         {n:"Mahicha Palau",nr:"43",p:"14",d:"Rindsbein · Gewürzreis · Beilagen",img:"Mahicha_Palau_v1.png",e:"🦴",imgsz:2.59},
@@ -261,8 +260,7 @@ SLIDES.forEach((sl)=>{
         ?`<img src="images/${d.img}${v}" alt="" loading="eager" decoding="async">`
         :`<span class="emo">${d.e||"🍽️"}</span>`;
       const nr=d.nr?`<span class="nr">${d.nr}</span>`:"";
-      const imgsz=d.imgsz?`;--imgsz:${d.imgsz}`:"";
-      return `<div class="item" style="--i:${k}${imgsz}">
+      return `<div class="item" style="--i:${k}">
         <div class="pic">${pic}${nr}</div>
         <div class="info">
           <div class="nm">${d.n}</div>
@@ -387,7 +385,5 @@ addEventListener('keydown',e=>{
 
 })();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
-</script>
-<script>setInterval(function(){fetch(location.href,{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)location.reload();}).catch(function(){});},60000);</script>
-</body>
+</script></body>
 </html>

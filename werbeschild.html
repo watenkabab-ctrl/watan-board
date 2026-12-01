@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow"/>
 <title>Watan Kabab — Werbeschild</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
 <link rel="stylesheet" href="fonts/fonts.css"/>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 html, body {
-  background:#13100B;
+  background:#220506;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  text-rendering: geometricPrecision;
 }
 @page { size: 70cm 88cm; margin: 0; }
 
@@ -21,59 +22,61 @@ html, body {
 
 .sign {
   width:70cm; height:88cm;
-  background:
-    linear-gradient(rgba(19,16,11,0.90), rgba(19,16,11,0.90)),
-    url('bg-stone.png') center/cover no-repeat;
+  background:#220506;
   display:flex; flex-direction:column; align-items:center;
   position:relative; overflow:hidden;
 }
 
-/* Border-Frame wie Menükarte */
-.sign::before {
-  content:''; position:absolute; inset:0; z-index:0;
-  background-image: url('border-frame-schild.svg');
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  opacity:0.25;
-  pointer-events:none;
-}
-
-/* Goldener Innenrahmen */
+/* Warmes Feuer-Ambiente */
 .sign::after {
-  content:''; position:absolute; inset:0.55cm; z-index:5;
-  border:2px solid rgba(237,168,40,0.65);
+  content:''; position:absolute; inset:0; z-index:1;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%,   rgba(190,65,10,.22) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 45% at 50% 100%,  rgba(190,65,10,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 40% at  8% 50%,   rgba(212,168,32,.10) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 40% at 92% 50%,   rgba(212,168,32,.10) 0%, transparent 55%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, transparent 55%, rgba(0,0,0,.35) 100%);
   pointer-events:none;
 }
 
-/* ── Haupt-Inhalt ── */
+/* Haupt-Inhalt */
 .content {
   position:relative; z-index:2;
   width:100%; height:100%;
   display:flex; flex-direction:column; align-items:center;
-  padding:4cm;
+  padding:3.2cm 3.5cm 2.2cm;
 }
 
-/* ── Headline ── */
+/* Headline */
 .headline {
-  font-family:'Lato',sans-serif; font-weight:900;
-  font-size:3cm; letter-spacing:0.45cm;
-  color:#F2E6D0; text-transform:uppercase;
-  text-align:center; flex-shrink:0; margin-bottom:0.18cm;
-  background:linear-gradient(135deg, rgba(217,58,30,0.07) 0%, rgba(237,168,40,0.07) 100%);
-  padding:0.4cm 1.6cm;
-  border-radius:0.2cm;
-  display:inline-block;
-  box-shadow:none;
+  font-family:'Bebas Neue', Impact, sans-serif;
+  font-size:4cm; letter-spacing:0.55cm;
+  color:#E2BC30;
+  text-align:center; flex-shrink:0;
+  text-shadow:
+    0 0 0.6cm rgba(226,188,48,1.00),
+    0 0 1.8cm rgba(212,168,32,.92),
+    0 0 4.0cm rgba(212,168,32,.60),
+    0 0 7.5cm rgba(212,168,32,.32),
+    0 0 12cm rgba(210,80,10,.22);
+  line-height:1;
+  margin-bottom:0.3cm;
 }
 
-/* Dünne Goldlinie unter Headline */
+/* Goldene Trennlinie */
 .headline-line {
-  width:18cm; height:2px; flex-shrink:0; margin-bottom:0.25cm;
-  background:linear-gradient(90deg, transparent 0%, #EDA828 25%, #EDA828 50%, #EDA828 75%, transparent 100%);
-  opacity:0.9;
+  width:22cm; height:2px; flex-shrink:0; margin-bottom:0.4cm;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    rgba(212,168,32,.30) 12%,
+    rgba(212,168,32,.90) 38%,
+    rgba(226,188,48,1.0) 50%,
+    rgba(212,168,32,.90) 62%,
+    rgba(212,168,32,.30) 88%,
+    transparent 100%);
 }
 
-/* ── Gerichte-Bereich ── */
+/* Gerichte-Bereich */
 .dishes {
   flex:1; min-height:0; width:100%;
   display:flex; flex-direction:column;
@@ -88,47 +91,55 @@ html, body {
 
 .dish-card {
   display:flex; flex-direction:column;
-  align-items:center; gap:0.3cm;
+  align-items:center; gap:0.2cm;
 }
 
-/* ── Alle Bilder 17.85×17.85cm (5% größer) ── */
+/* Dish images — kein Kreis */
 .img-box {
   width:17.85cm; height:17.85cm;
   display:flex; align-items:center; justify-content:center;
 }
 .img-box img {
   width:17.85cm; height:17.85cm; object-fit:contain;
-  filter:drop-shadow(0 0.45cm 1.8cm rgba(242,230,208,0.48));
+  filter:
+    drop-shadow(0 0.3cm 1.4cm rgba(0,0,0,.70))
+    drop-shadow(0 0.5cm 0.8cm rgba(0,0,0,.50));
 }
 
-/* Goldener Leuchtkreis hinter der Grillplatte */
-.row-center .img-box {
-  background:radial-gradient(circle at center, rgba(237,168,40,0.18) 0%, rgba(237,168,40,0.06) 50%, transparent 72%);
-  border-radius:50%;
-}
-
-/* ── Gerichtnamen ── */
+/* Gerichtnamen */
 .card-name {
-  font-family:'Lato',sans-serif; font-weight:900;
-  font-size:2.4cm; color:#F2E6D0;
-  line-height:1.15; text-align:center;
-  text-transform:uppercase; letter-spacing:0.06cm;
+  font-family:'Bebas Neue', Impact, sans-serif;
+  font-size:2.2cm; color:#E2BC30;
+  line-height:1; text-align:center;
+  letter-spacing:0.08cm;
+  text-shadow:
+    0 0 0.8cm rgba(226,188,48,.80),
+    0 0 2.0cm rgba(212,168,32,.40);
 }
-.row-center .card-name { font-size:2.7cm; color:#F2E6D0; }
+.row-center .card-name { font-size:2.5cm; }
 
-/* ── Untertitel ── */
+/* Untertitel */
 .card-sub {
   display:block;
-  font-family:'Lato',sans-serif; font-weight:500;
-  font-size:1.3cm; color:#F2E6D0;
-  letter-spacing:0.14cm; text-transform:uppercase;
-  line-height:1.35; margin-top:0.05cm;
+  font-family:'Bebas Neue', Impact, sans-serif;
+  font-size:1.1cm; color:#CCA952;
+  letter-spacing:0.12cm;
+  line-height:1.3; margin-top:0.1cm;
+  text-shadow: 0 0 0.6cm rgba(204,169,82,.50);
 }
-.card-sub::before { content:''; }
-.row-center .card-sub { font-size:1.4cm; color:#F2E6D0; }
+.row-center .card-sub { font-size:1.2cm; }
+
+/* QR Code */
+.qr-wrap {
+  flex-shrink:0;
+  display:flex; flex-direction:column; align-items:center; gap:0.2cm;
+  margin-top:0.3cm; padding-top:0.3cm;
+  border-top:1px solid rgba(212,168,32,.25);
+  width:100%;
+}
 
 @media print {
-  html,body { background:white !important; }
+  html,body { background:#220506 !important; }
   .sign-outer { width:70cm !important; height:88cm !important; margin:0 !important; }
   .sign { width:70cm !important; height:88cm !important; }
   *,*::before,*::after {
@@ -152,7 +163,7 @@ html, body {
         <div class="dish-card">
           <div class="img-box" style="width:18.74cm;height:18.74cm;">
             <img src="favicon.svg" alt="Chapli Kabab"
-                 style="width:18.74cm;height:18.74cm;filter:brightness(1.3) drop-shadow(0 0.55cm 2cm rgba(242,230,208,0.48));">
+                 style="width:18.74cm;height:18.74cm;filter:brightness(1.3) drop-shadow(0 0.55cm 2cm rgba(0,0,0,.70));">
           </div>
           <div class="card-name">Chapli Kabab<span class="card-sub">Würziges Rinderhack vom Grill</span></div>
         </div>
@@ -160,7 +171,7 @@ html, body {
           <div class="img-box">
             <img src="favicon.svg" alt="Kabuli Palau">
           </div>
-          <div class="card-name">Kabuli Palau<span class="card-sub">Basmatireis mit Lamm & Rosinen</span></div>
+          <div class="card-name">Kabuli Palau<span class="card-sub">Basmatireis mit Lamm &amp; Rosinen</span></div>
         </div>
       </div>
 
@@ -169,7 +180,7 @@ html, body {
           <div class="img-box">
             <img src="favicon.svg" alt="Gemischte Grillplatte">
           </div>
-          <div class="card-name">Gemischte Grillplatte<span class="card-sub">Kabab, Hähnchen & Lamm</span></div>
+          <div class="card-name">Gemischte Grillplatte<span class="card-sub">Kabab, Hähnchen &amp; Lamm</span></div>
         </div>
       </div>
 
@@ -191,10 +202,10 @@ html, body {
     </div>
 
     <!-- QR Code -->
-    <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:0.2cm;margin-top:0.25cm;padding-top:0.2cm;width:100%;">
+    <div class="qr-wrap">
       <img src="qr-menu.png"
-           style="width:7cm;height:7cm;border-radius:0.25cm;border:1.5px solid rgba(237,168,40,0.4);">
-      <span style="font-family:'Lato',sans-serif;font-size:0.7cm;color:#EDA828;letter-spacing:0.18cm;text-transform:uppercase;font-weight:600;">Digitale Speisekarte</span>
+           style="width:7cm;height:7cm;border-radius:0.25cm;border:1.5px solid rgba(212,168,32,0.4);">
+      <span style="font-family:'Bebas Neue',Impact,sans-serif;font-size:0.85cm;color:#CCA952;letter-spacing:0.22cm;text-transform:uppercase;">Digitale Speisekarte</span>
     </div>
 
   </div>
