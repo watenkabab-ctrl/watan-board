@@ -132,6 +132,7 @@ body{font-family:"Raleway",system-ui,sans-serif;color:var(--cream);cursor:none;
 .item .pic img{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:contain;
   object-position:center center;z-index:1;
   -webkit-filter:drop-shadow(0 6px 18px rgba(0,0,0,.70));filter:drop-shadow(0 6px 18px rgba(0,0,0,.70));
+  -webkit-transform:scale(var(--imgsz,1.0)) translateZ(0);transform:scale(var(--imgsz,1.0)) translateZ(0);
   image-rendering:-webkit-optimize-contrast;image-rendering:high-quality}
 .item .pic .emo{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:11vh;z-index:1}
 .item .pic .nr{position:absolute;top:.32vh;left:.28vw;z-index:3;
@@ -210,18 +211,18 @@ const SLIDES=[
     ms:18000,
     sections:[
       {t:"Hauptgerichte",items:[
-        {n:"Loobia",nr:"46",p:"7",d:"Bohnen-Eintopf · Tomatensauce · Gewürze",img:"Loobia_v1.png",e:"🫘",imgsz:1.5},
-        {n:"Qorma",nr:"48",p:"9",d:"Fleisch-Eintopf · Zwiebeln · Gewürze",img:"Qorma.png",e:"🍲",imgsz:1.3},
-        {n:"Bamya (Okra)",nr:"50",p:"10",d:"Okra · Tomatensauce · Lammfleisch",img:"Bamya_Okra.png",e:"🍲",imgsz:1.3},
-        {n:"Sabzi Palak",nr:"47",p:"9",d:"Spinat · Gewürze · frische Kräuter",img:"Sabzi_Palak_Spinat_v1.png",e:"🌿",imgsz:1.4},
-        {n:"Chicken Jalfrezi",nr:"49",p:"10",d:"Hähnchen · Paprika · Zwiebeln · Gewürze",img:"Chicken_Jalfrezi_v1.png",e:"🍗",imgsz:1.5},
+        {n:"Loobia",nr:"46",p:"7",d:"Bohnen-Eintopf · Tomatensauce · Gewürze",img:"Loobia_v1.png",e:"🫘",imgsz:2.0},
+        {n:"Qorma",nr:"48",p:"9",d:"Fleisch-Eintopf · Zwiebeln · Gewürze",img:"Qorma.png",e:"🍲"},
+        {n:"Bamya (Okra)",nr:"50",p:"10",d:"Okra · Tomatensauce · Lammfleisch",img:"Bamya_Okra.png",e:"🍲"},
+        {n:"Sabzi Palak",nr:"47",p:"9",d:"Spinat · Gewürze · frische Kräuter",img:"Sabzi_Palak_Spinat_v1.png",e:"🌿",imgsz:2.0},
+        {n:"Chicken Jalfrezi",nr:"49",p:"10",d:"Hähnchen · Paprika · Zwiebeln · Gewürze",img:"Chicken_Jalfrezi_v1.png",e:"🍗",imgsz:2.0},
       ]},
       {t:"Palau &amp; Mantu",items:[
-        {n:"Kabuli Palau",nr:"40",p:"9",d:"Basmati-Reis · Karotten · Rosinen · Lamm",img:"Kabuli_Palau_freigestellt.png",e:"🍚",imgsz:1.4},
-        {n:"Beryani Palau",nr:"41",p:"10",d:"Gewürzreis · Lamm · Kräuter",img:"Beryani_Palau.png",e:"🍚",imgsz:1.3},
-        {n:"Molong Palau",nr:"44",p:"30",d:"Kalbshaxe · Gewürzreis · Karotten · Rosinen · für 3 Pers.",img:"Molong_Palau.png",e:"🍚",imgsz:1.3},
-        {n:"Mahicha Palau",nr:"43",p:"14",d:"Rindsbein · Gewürzreis · Beilagen",img:"Mahicha_Palau_v1.png",e:"🦴",imgsz:1.5},
-        {n:"Mantu",nr:"45",p:"11",d:"Gedämpfte Teigtaschen · Hackfleisch · Joghurt",img:"Mantu.png",e:"🥟",imgsz:1.3},
+        {n:"Kabuli Palau",nr:"40",p:"9",d:"Basmati-Reis · Karotten · Rosinen · Lamm",img:"Kabuli_Palau_freigestellt.png",e:"🍚"},
+        {n:"Beryani Palau",nr:"41",p:"10",d:"Gewürzreis · Lamm · Kräuter",img:"Beryani_Palau.png",e:"🍚"},
+        {n:"Molong Palau",nr:"44",p:"30",d:"Kalbshaxe · Gewürzreis · Karotten · Rosinen · für 3 Pers.",img:"Molong_Palau.png",e:"🍚"},
+        {n:"Mahicha Palau",nr:"43",p:"14",d:"Rindsbein · Gewürzreis · Beilagen",img:"Mahicha_Palau_v1.png",e:"🦴",imgsz:2.0},
+        {n:"Mantu",nr:"45",p:"11",d:"Gedämpfte Teigtaschen · Hackfleisch · Joghurt",img:"Mantu.png",e:"🥟"},
       ]},
     ]
   },
@@ -230,18 +231,18 @@ const SLIDES=[
     ms:18000,
     sections:[
       {t:"Spezialitäten",items:[
-        {n:"Pacha",nr:"51",p:"10",d:"Traditionell · Kopffleisch · Gewürze",img:"Pacha_v1.png",e:"🍲",imgsz:1.5},
-        {n:"Rosh",nr:"53",p:"13",d:"Lammfleisch-Eintopf · Gewürze · Brot",img:"Rosh.png",e:"🍖",imgsz:1.3},
-        {n:"Chanaki",nr:"54",p:"15",d:"Lamm · Kartoffeln · Tomaten · Gewürze",img:"Chanaki.png",e:"🫕",imgsz:1.1},
-        {n:"Chicken Karahi",nr:"55",p:"15",d:"Hähnchen · Tomaten · Ingwer · Gewürze",img:"Chicken_Karahi.png",e:"🍗",imgsz:1.4},
-        {n:"Lamm Karahi",nr:"56",p:"16",d:"Lamm · Tomaten · Ingwer · Gewürze",img:"Lamm_Karahi.png",e:"🍖",imgsz:1.4},
+        {n:"Pacha",nr:"51",p:"10",d:"Traditionell · Kopffleisch · Gewürze",img:"Pacha_v1.png",e:"🍲",imgsz:1.8},
+        {n:"Rosh",nr:"53",p:"13",d:"Lammfleisch-Eintopf · Gewürze · Brot",img:"Rosh.png",e:"🍖"},
+        {n:"Chanaki",nr:"54",p:"15",d:"Lamm · Kartoffeln · Tomaten · Gewürze",img:"Chanaki.png",e:"🫕"},
+        {n:"Chicken Karahi",nr:"55",p:"15",d:"Hähnchen · Tomaten · Ingwer · Gewürze",img:"Chicken_Karahi.png",e:"🍗"},
+        {n:"Lamm Karahi",nr:"56",p:"16",d:"Lamm · Tomaten · Ingwer · Gewürze",img:"Lamm_Karahi.png",e:"🍖"},
       ]},
       {t:"Pizza",items:[
-        {n:"Margarita",nr:"34",p:"9",d:"Tomatensoße · Gauda",img:"Pizza_Margarita_v1.png",e:"🍕",imgsz:1.5},
-        {n:"mit Spinat",nr:"35",p:"10",d:"Tomatensoße · Gauda · Spinat",img:"Pizza_mit_Spinat_v1.png",e:"🍕",imgsz:1.5},
-        {n:"Salami / Sucuk",nr:"36",p:"10",d:"Tomatensoße · Gauda · Salami oder Sucuk",img:"Pizza_mit_Salami_oder_Sucuk_v1.png",e:"🍕",imgsz:1.5},
-        {n:"mit Tunfisch",nr:"37",p:"10",d:"Tomatensoße · Gauda · Tunfisch · Zwiebeln",img:"Pizza_mit_Tunfisch_v1.png",e:"🍕",imgsz:1.5},
-        {n:"mit Gemüse",nr:"39",p:"13",d:"Paprika · Champignons · Zwiebeln · Oliven",img:"Pizza_mit_Gemuese_v1.png",e:"🍕",imgsz:1.5},
+        {n:"Margarita",nr:"34",p:"9",d:"Tomatensoße · Gauda",img:"Pizza_Margarita_v1.png",e:"🍕",imgsz:1.8},
+        {n:"mit Spinat",nr:"35",p:"10",d:"Tomatensoße · Gauda · Spinat",img:"Pizza_mit_Spinat_v1.png",e:"🍕",imgsz:1.8},
+        {n:"Salami / Sucuk",nr:"36",p:"10",d:"Tomatensoße · Gauda · Salami oder Sucuk",img:"Pizza_mit_Salami_oder_Sucuk_v1.png",e:"🍕",imgsz:1.8},
+        {n:"mit Tunfisch",nr:"37",p:"10",d:"Tomatensoße · Gauda · Tunfisch · Zwiebeln",img:"Pizza_mit_Tunfisch_v1.png",e:"🍕",imgsz:1.8},
+        {n:"mit Gemüse",nr:"39",p:"13",d:"Paprika · Champignons · Zwiebeln · Oliven",img:"Pizza_mit_Gemuese_v1.png",e:"🍕",imgsz:1.8},
       ]},
     ]
   },
