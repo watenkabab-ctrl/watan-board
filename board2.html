@@ -251,10 +251,10 @@ const SLIDES=[
     ms:18000,
     sections:[
       {t:"Döner",items:[
-        {n:"Döner",nr:"05",vars:[{l:"Hähnchen",p:"8"},{l:"Kalbfleisch",p:"9"}],d:"Fladenbrot · Salat · Soße · mit Käse +1 €",img:"Doener_v1.webp",e:"🥙"},
+        {n:"Döner",nr:"05",psz:"2.1vw",vars:[{l:"Hähnchen",p:"8"},{l:"Kalbfleisch",p:"9"}],d:"Fladenbrot · Salat · Soße · mit Käse +1 €",img:"Doener_v1.webp",e:"🥙"},
         {n:"Lahmacun",nr:"07",p:"9",d:"Dönerfleisch · frischer Salat · Soße",img:"Lahmacun_v1.webp",e:"🌯"},
         {n:"Döner Box",nr:"06",p:"9",d:"Pommes oder Reis · Salat · Soße",img:"Doener_Box_neu.webp",e:"🥡"},
-        {n:"Dönerteller",nr:"09",vars:[{l:"Hähnchen",p:"12,99"},{l:"Kalbfleisch",p:"14,99"}],d:"Pommes od. Reis · Salat · Soße",img:"Doenerteller_Pommes.webp",e:"🍽️"},
+        {n:"Dönerteller",nr:"09",psz:"2.1vw",vars:[{l:"Hähnchen",p:"12,99"},{l:"Kalbfleisch",p:"14,99"}],d:"Pommes od. Reis · Salat · Soße",img:"Doenerteller_Pommes.webp",e:"🍽️"},
       ]},
       {t:"Vegetarisch &amp; Vegan",items:[
         {n:"Falafel-Sandwich",nr:"11",p:"8",d:"Falafel · Salat · Soße · Fladenbrot",img:"Falafel_Sandwich.webp",e:"🥙"},
@@ -301,7 +301,7 @@ SLIDES.forEach(sl=>{
         <div class="info">
           <div class="nm" style="${d.vars?'font-size:2.4vw':''}">${d.n}</div>
           ${d.vars?'':`<div class="desc">${d.d}</div>`}
-          <div class="bot">${d.vars?`<div class="vars-wrap">${d.vars.map(v=>`<div class="var-row"><span class="var-lbl">${v.l}</span><span class="var-pr">${v.p}<span class="cur">€</span></span></div>`).join("")}</div>`:(`<div class="pr">${d.p}<span class="cur">€</span></div>`)}</div>
+          <div class="bot">${d.vars?`<div class="vars-wrap">${d.vars.map(v=>`<div class="var-row"><span class="var-lbl">${v.l}</span><span class="var-pr" style="${d.psz?`font-size:${d.psz}`:``}">${v.p}<span class="cur">€</span></span></div>`).join("")}</div>`:(`<div class="pr">${d.p}<span class="cur">€</span></div>`)}</div>
         </div>
       </div>`;
     }).join("");
