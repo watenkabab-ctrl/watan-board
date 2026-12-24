@@ -189,7 +189,7 @@ body{font-family:"Raleway",system-ui,sans-serif;color:var(--cream);cursor:none;
   letter-spacing:.07em;text-transform:uppercase;font-weight:600;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   text-shadow:0 1px 3px rgba(0,0,0,.9)}
-.item .bot{display:flex;align-items:center;justify-content:space-between;margin-top:.7vh;gap:.5vw}
+.item .bot{display:flex;align-items:center;justify-content:space-between;margin-top:.5vh;gap:.5vw}
 .item .pr{font-family:"Lora",serif;font-weight:900;font-size:3.0vw;line-height:1.1;overflow:visible;
   background:linear-gradient(135deg,#C8922A 0%,#FFE8A0 50%,#C8922A 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
@@ -299,8 +299,8 @@ SLIDES.forEach(sl=>{
       return `<div class="item" style="--i:${k}">
         <div class="pic"${bgStyle}>${emo}${nr}</div>
         <div class="info">
-          <div class="nm">${d.n}</div>
-          <div class="desc">${d.d}</div>
+          <div class="nm" style="${d.vars?'font-size:2.4vw':''}">${d.n}</div>
+          ${d.vars?'':`<div class="desc">${d.d}</div>`}
           <div class="bot">${d.vars?`<div class="vars-wrap">${d.vars.map(v=>`<div class="var-row"><span class="var-lbl">${v.l}</span><span class="var-pr">${v.p}<span class="cur">€</span></span></div>`).join("")}</div>`:(`<div class="pr">${d.p}<span class="cur">€</span></div>`)}</div>
         </div>
       </div>`;
