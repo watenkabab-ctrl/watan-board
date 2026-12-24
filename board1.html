@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="google" content="notranslate">
 <title>Watan Kabab · Vom Grill</title>
@@ -21,7 +21,32 @@
 <link rel="preload" href="images/Lamm_Kotelett_pr1.webp" as="image" type="image/webp">
 <link rel="preload" href="images/Mix_Grill_1_Person_pr1.webp" as="image" type="image/webp">
 <link rel="preload" href="images/Mix_Grill_Grillplatte_pr1.webp" as="image" type="image/webp">
-<style>/* Fallback bis Fonts geladen — verhindert Layout-Shift */
+<style>
+/* ── Vollbild-Erzwingung ── */
+html,body{
+  width:100vw!important;height:100vh!important;
+  min-width:100vw!important;min-height:100vh!important;
+  max-width:100vw!important;max-height:100vh!important;
+  margin:0!important;padding:0!important;
+  overflow:hidden!important;
+  position:fixed!important;
+  top:0!important;left:0!important;
+}
+#fs-overlay{
+  position:fixed;inset:0;z-index:99999;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.92);
+  cursor:pointer;
+  transition:opacity .4s;
+}
+#fs-overlay span{
+  font-family:sans-serif;font-size:clamp(1.2rem,3vw,2rem);
+  color:rgba(201,148,58,.9);letter-spacing:.08em;
+  border:1.5px solid rgba(201,148,58,.5);
+  padding:.8em 2.2em;border-radius:6px;
+  background:rgba(201,148,58,.07);
+}
+/* Fallback bis Fonts geladen — verhindert Layout-Shift */
 .board-title,.item .nm,.item .pr,.sc-card-num,.sc-card-price{font-synthesis:none}</style>
 <style>
 :root{
@@ -365,18 +390,7 @@ function jump(n){clearTimeout(timer);show(n);scheduleNext();}
 addEventListener('click',()=>jump(i+1));
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')jump(i+1);if(e.key==='ArrowLeft')jump(i-1);if(e.key.toLowerCase()==='f'){const el=document.documentElement;if(document.fullscreenElement||document.webkitFullscreenElement){if(document.exitFullscreen)document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();}else{if(el.requestFullscreen)el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();}}});
 // auto fullscreen — sofort beim Laden + bei erster Interaktion
-(function(){
-  function fs(){var el=document.documentElement;
-    if(!document.fullscreenElement&&!document.webkitFullscreenElement){
-      if(el.requestFullscreen)el.requestFullscreen().catch(function(){});
-      else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
-    }
-  }
-  // sofort versuchen (funktioniert auf Samsung Tizen ohne Interaktion)
-  fs();
-  // Fallback: bei erster Interaktion
-  ['click','touchstart','keydown','keyup'].forEach(function(e){addEventListener(e,fs,{once:true,passive:true});});
-})();
+
 (function(){
   const vid=document.getElementById('firevid');
   if(!vid)return;
