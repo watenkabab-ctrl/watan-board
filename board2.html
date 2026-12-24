@@ -52,6 +52,11 @@ html,body{
   padding:.8em 2.2em;border-radius:6px;
   background:rgba(201,148,58,.07);
 }
+
+.var-row{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;gap:.4em;padding:.05em 0}
+.var-lbl{font-size:.72em;font-family:'Raleway',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(201,168,76,.7);-webkit-flex-shrink:0;flex-shrink:0}
+.var-pr{font-weight:700;font-size:1.05em;color:var(--gl);letter-spacing:.02em}
+.var-pr .cur{font-size:.65em;margin-left:2px;opacity:.8}
 .board-title,.item .nm,.item .pr,.sl-head span{font-synthesis:none}</style>
 <style>
 :root{
@@ -244,10 +249,10 @@ const SLIDES=[
     ms:18000,
     sections:[
       {t:"Döner",items:[
-        {n:"Döner",nr:"05",p:"ab 8",d:"Hähnchen 8 · Kalb 9 · Fladenbrot · Salat · mit Käse +1 €",img:"Doener_v1.webp",e:"🥙"},
+        {n:"Döner",nr:"05",vars:[{l:"Hähnchen",p:"8"},{l:"Kalbfleisch",p:"9"}],d:"Fladenbrot · Salat · Soße · mit Käse +1 €",img:"Doener_v1.webp",e:"🥙"},
         {n:"Lahmacun",nr:"07",p:"9",d:"Dönerfleisch · frischer Salat · Soße",img:"Lahmacun_v1.webp",e:"🌯"},
         {n:"Döner Box",nr:"06",p:"9",d:"Pommes oder Reis · Salat · Soße",img:"Doener_Box_neu.webp",e:"🥡"},
-        {n:"Dönerteller",nr:"09",p:"ab 12,99",d:"Hähnchen 12,99 · Kalb 14,99 · Pommes od. Reis · Salat",img:"Doenerteller_Pommes.webp",e:"🍽️"},
+        {n:"Dönerteller",nr:"09",vars:[{l:"Hähnchen",p:"12,99"},{l:"Kalbfleisch",p:"14,99"}],d:"Pommes od. Reis · Salat · Soße",img:"Doenerteller_Pommes.webp",e:"🍽️"},
       ]},
       {t:"Vegetarisch &amp; Vegan",items:[
         {n:"Falafel-Sandwich",nr:"11",p:"8",d:"Falafel · Salat · Soße · Fladenbrot",img:"Falafel_Sandwich.webp",e:"🥙"},
@@ -294,7 +299,7 @@ SLIDES.forEach(sl=>{
         <div class="info">
           <div class="nm">${d.n}</div>
           <div class="desc">${d.d}</div>
-          <div class="bot"><div class="pr">${d.p}<span class="cur">€</span></div></div>
+          <div class="bot">${d.vars?d.vars.map(v=>`<div class="var-row"><span class="var-lbl">${v.l}</span><span class="var-pr">${v.p}<span class="cur">€</span></span></div>`).join(""):(`<div class="pr">${d.p}<span class="cur">€</span></div>`)}</div>
         </div>
       </div>`;
     }).join("");
