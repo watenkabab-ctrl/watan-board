@@ -53,10 +53,11 @@ html,body{
   background:rgba(201,148,58,.07);
 }
 
-.var-row{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;gap:.5em;padding:.12em 0;border-bottom:1px solid rgba(201,168,76,.12)}
+.vars-wrap{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;width:100%;gap:.18em}
+.var-row{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:baseline;align-items:baseline;gap:.6em;padding:.15em 0;border-bottom:1px solid rgba(201,168,76,.15)}
 .var-row:last-child{border-bottom:none}
-.var-lbl{font-size:1.05vw;font-family:'Raleway',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:rgba(201,168,76,.8);-webkit-flex-shrink:0;flex-shrink:0;white-space:nowrap}
-.var-pr{font-family:"Lora",serif;font-weight:900;font-size:3.0vw;line-height:1.0;color:var(--gl);letter-spacing:.01em}
+.var-lbl{font-size:1.5vw;font-family:'Raleway',sans-serif;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:rgba(230,185,80,.95);-webkit-flex-shrink:0;flex-shrink:0;white-space:nowrap}
+.var-pr{font-family:"Lora",serif;font-weight:900;font-size:2.8vw;line-height:1.0;color:var(--gl);letter-spacing:.01em}
 .var-pr .cur{font-size:.6em;font-weight:600;vertical-align:.15em;margin-left:.05em;opacity:.85}
 .board-title,.item .nm,.item .pr,.sl-head span{font-synthesis:none}</style>
 <style>
@@ -300,7 +301,7 @@ SLIDES.forEach(sl=>{
         <div class="info">
           <div class="nm">${d.n}</div>
           <div class="desc">${d.d}</div>
-          <div class="bot">${d.vars?d.vars.map(v=>`<div class="var-row"><span class="var-lbl">${v.l}</span><span class="var-pr">${v.p}<span class="cur">€</span></span></div>`).join(""):(`<div class="pr">${d.p}<span class="cur">€</span></div>`)}</div>
+          <div class="bot">${d.vars?`<div class="vars-wrap">${d.vars.map(v=>`<div class="var-row"><span class="var-lbl">${v.l}</span><span class="var-pr">${v.p}<span class="cur">€</span></span></div>`).join("")}</div>`:(`<div class="pr">${d.p}<span class="cur">€</span></div>`)}</div>
         </div>
       </div>`;
     }).join("");
