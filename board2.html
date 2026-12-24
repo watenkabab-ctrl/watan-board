@@ -425,5 +425,6 @@ addEventListener('keydown',e=>{
   document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)setTimeout(tryFS,800);});
   document.addEventListener('webkitfullscreenchange',function(){if(!document.webkitFullscreenElement)setTimeout(tryFS,800);});
 })();
+setInterval(function(){location.reload();},300000);
 </script></body>
 </html>
