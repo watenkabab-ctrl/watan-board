@@ -278,7 +278,8 @@ SLIDES.forEach((sl)=>{
   const html=sl.sections.map(sec=>{
     const cards=sec.items.map(d=>{
       const k=idx++;
-      const bgStyle=d.img?` style="background-image:url('images/${d.img}${v}');background-size:${d.imgsz?Math.round(d.imgsz*55)+'%':'contain'};background-position:center center"`:"";
+      const bgStyle=d.img?` style="background-image:url('images/${d.img}${v}');background-size:contain;background-position:center center"`:"";
+
       const emo=!d.img?`<span class="emo">${d.e||"🍽️"}</span>`:"";
       const nr=d.nr?`<span class="nr">${d.nr}</span>`:"";
       return `<div class="item" style="--i:${k}">
