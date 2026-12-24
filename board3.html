@@ -404,17 +404,20 @@ addEventListener('keydown',e=>{
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 (function(){
   function tryFS(){
+    if(document.fullscreenElement||document.webkitFullscreenElement) return;
     var el=document.documentElement;
-    if(!document.fullscreenElement&&!document.webkitFullscreenElement){
-      if(el.requestFullscreen)el.requestFullscreen().catch(function(){});
-      else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
-    }
+    try{
+      if(el.requestFullscreen) el.requestFullscreen().catch(function(){});
+      else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      else if(el.webkitRequestFullScreen) el.webkitRequestFullScreen();
+    }catch(e){}
   }
-  setTimeout(tryFS,300);
+  setTimeout(tryFS,200);
+  window.addEventListener('load',function(){setTimeout(tryFS,400);});
   document.addEventListener('click',tryFS,{once:true});
   document.addEventListener('touchstart',tryFS,{once:true});
-  document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)setTimeout(tryFS,500);});
-  document.addEventListener('webkitfullscreenchange',function(){if(!document.webkitFullscreenElement)setTimeout(tryFS,500);});
+  document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)setTimeout(tryFS,800);});
+  document.addEventListener('webkitfullscreenchange',function(){if(!document.webkitFullscreenElement)setTimeout(tryFS,800);});
 })();
 </script></body>
 </html>
