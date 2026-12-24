@@ -153,11 +153,9 @@ body{font-family:"Raleway",system-ui,sans-serif;color:var(--cream);cursor:none;
 @keyframes leave{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.97)}}
 
 /* ── IMAGE ── */
-.item .pic{flex:1 1 0;min-height:12vh;position:relative;overflow:hidden}
-.item .pic img{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:contain;
-  object-position:center center;z-index:1;
-  -webkit-filter:drop-shadow(0 6px 18px rgba(0,0,0,.70));filter:drop-shadow(0 6px 18px rgba(0,0,0,.70));
-  image-rendering:-webkit-optimize-contrast;image-rendering:high-quality}
+.item .pic{flex:1 1 0;min-height:12vh;position:relative;overflow:hidden;
+  background-size:contain;background-position:center center;background-repeat:no-repeat}
+.item .pic img{display:none}
 .item .pic .emo{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:11vh;z-index:1}
 .item .pic .nr{position:absolute;top:.32vh;left:.28vw;z-index:3;
   font-family:"Lora",serif;font-weight:700;font-size:2.05vw;line-height:1;
@@ -280,13 +278,11 @@ SLIDES.forEach((sl)=>{
   const html=sl.sections.map(sec=>{
     const cards=sec.items.map(d=>{
       const k=idx++;
-      const pic=d.img
-        ?`<img src="images/${d.img}${v}" alt="" loading="eager" decoding="async">`
-        :`<span class="emo">${d.e||"🍽️"}</span>`;
+      const bgStyle=d.img?` style="background-image:url('images/${d.img}${v}');background-size:${d.imgsz?Math.round(d.imgsz*55)+'%':'contain'};background-position:center center"`:"";
+      const emo=!d.img?`<span class="emo">${d.e||"🍽️"}</span>`:"";
       const nr=d.nr?`<span class="nr">${d.nr}</span>`:"";
-      const imgsz=d.imgsz?`;--imgsz:${d.imgsz}`:"";
-      return `<div class="item" style="--i:${k}${imgsz}">
-        <div class="pic">${pic}${nr}</div>
+      return `<div class="item" style="--i:${k}">
+        <div class="pic"${bgStyle}>${emo}${nr}</div>
         <div class="info">
           <div class="nm">${d.n}</div>
           <div class="desc">${d.d}</div>
