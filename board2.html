@@ -53,10 +53,10 @@ html,body{
   background:rgba(201,148,58,.07);
 }
 
-.var-row{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;gap:.4em;padding:.05em 0}
-.var-lbl{font-size:.72em;font-family:'Raleway',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(201,168,76,.7);-webkit-flex-shrink:0;flex-shrink:0}
-.var-pr{font-weight:700;font-size:1.05em;color:var(--gl);letter-spacing:.02em}
-.var-pr .cur{font-size:.65em;margin-left:2px;opacity:.8}
+.var-row{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;gap:.4em;padding:.08em 0}
+.var-lbl{font-size:1.05vw;font-family:'Raleway',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(201,168,76,.75);-webkit-flex-shrink:0;flex-shrink:0}
+.var-pr{font-family:"Lora",serif;font-weight:900;font-size:2.2vw;line-height:1.1;color:var(--gl);letter-spacing:.01em}
+.var-pr .cur{font-size:.6em;font-weight:600;vertical-align:.15em;margin-left:.05em;opacity:.85}
 .board-title,.item .nm,.item .pr,.sl-head span{font-synthesis:none}</style>
 <style>
 :root{
@@ -267,8 +267,8 @@ const SLIDES=[
     ms:18000,
     sections:[
       {t:"Vorspeisen",items:[
-        {n:"Samosa Gemüse",nr:"01",p:"5",d:"Gemüse · Kartoffeln · Erbsen · Stück 2,50 €",img:"Samosa_Gemuese_v1.webp",e:"🥟"},
-        {n:"Bolani Kachalo",nr:"02",p:"5",d:"Kartoffeln · Zwiebeln · Koriander · Stück 2,50 €",img:"Bolani_Kachalo_Gandana_v1.webp",e:"🫓"},
+        {n:"Samosa Gemüse",nr:"01",vars:[{l:"1 Stück",p:"2,50"},{l:"2 Stück",p:"5,00"}],d:"Gemüse · Kartoffeln · Erbsen",img:"Samosa_Gemuese_v1.webp",e:"🥟"},
+        {n:"Bolani Kachalo",nr:"02",vars:[{l:"1 Stück",p:"2,50"},{l:"2 Stück",p:"5,00"}],d:"Kartoffeln · Zwiebeln · Koriander",img:"Bolani_Kachalo_Gandana_v1.webp",e:"🫓"},
         {n:"Afghan Soup",nr:"04",p:"7",d:"Hähnchen · Kichererbsen · Ei · Mais · Karotten",img:"Afghan_Soup.webp",e:"🍲"},
         {n:"Shor Nakhod",nr:"03",p:"7",d:"Kichererbsen · Kartoffeln · Chutney · Pfeffer",img:"Shor_Nakhod_v1.webp",e:"🫘"},
       ]},
