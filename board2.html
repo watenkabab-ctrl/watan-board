@@ -403,5 +403,19 @@ addEventListener('keydown',e=>{
   document.addEventListener('visibilitychange',function(){if(!document.hidden)tp();});
   window.addEventListener('focus',tp);window.addEventListener('pageshow',tp);
 })();
+(function(){
+  function tryFS(){
+    var el=document.documentElement;
+    if(!document.fullscreenElement&&!document.webkitFullscreenElement){
+      if(el.requestFullscreen)el.requestFullscreen().catch(function(){});
+      else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+    }
+  }
+  setTimeout(tryFS,300);
+  document.addEventListener('click',tryFS,{once:true});
+  document.addEventListener('touchstart',tryFS,{once:true});
+  document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)setTimeout(tryFS,500);});
+  document.addEventListener('webkitfullscreenchange',function(){if(!document.webkitFullscreenElement)setTimeout(tryFS,500);});
+})();
 </script></body>
 </html>
