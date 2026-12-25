@@ -220,6 +220,49 @@ body{font-family:"Raleway",system-ui,sans-serif;color:var(--cream);cursor:none;
   .slide.on .item{opacity:1;transform:none}
   .seg.on .fill,.seg.done .fill{-webkit-transform:scaleX(1);transform:scaleX(1)}
 }
+/* ── LOGO INTRO ── */
+.logo-overlay{position:fixed;inset:0;z-index:998;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.72) 0%,rgba(0,0,0,.88) 100%);
+  -webkit-animation:ov-fade 31.5s ease forwards;animation:ov-fade 31.5s ease forwards}
+@-webkit-keyframes ov-fade{0%{opacity:0}6%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@keyframes ov-fade{0%{opacity:0}6%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.logo-wrap{position:fixed;top:50%;left:50%;z-index:1000;pointer-events:none;
+  -webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);
+  -webkit-animation:lw-anim 31.5s cubic-bezier(.22,1,.36,1) forwards;animation:lw-anim 31.5s cubic-bezier(.22,1,.36,1) forwards}
+@-webkit-keyframes lw-anim{
+  0%{opacity:0;-webkit-transform:translate(-50%,-50%) scale(.72);transform:translate(-50%,-50%) scale(.72)}
+  9%{opacity:1;-webkit-transform:translate(-50%,-50%) scale(1.03);transform:translate(-50%,-50%) scale(1.03)}
+  16%{opacity:1;-webkit-transform:translate(-50%,-50%) scale(1);transform:translate(-50%,-50%) scale(1)}
+  78%{opacity:1;-webkit-transform:translate(-50%,-50%) scale(1);transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;-webkit-transform:translate(-50%,-50%) scale(.96);transform:translate(-50%,-50%) scale(.96)}}
+@keyframes lw-anim{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.72)}
+  9%{opacity:1;transform:translate(-50%,-50%) scale(1.03)}
+  16%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  78%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(.96)}}
+.logo-wrap img{display:block;width:70vmin;
+  filter:drop-shadow(0 0 80px rgba(210,165,50,.5)) drop-shadow(0 8px 60px rgba(0,0,0,.95))}
+.logo-wrap::after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,230,120,.18) 50%,transparent 70%);
+  -webkit-animation:shine 31.5s ease forwards;animation:shine 31.5s ease forwards;pointer-events:none}
+@-webkit-keyframes shine{0%,14%{left:-100%}35%{left:150%}100%{left:150%}}
+@keyframes shine{0%,14%{left:-100%}35%{left:150%}100%{left:150%}}
+.logo-tagline{position:fixed;bottom:12vh;left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);
+  z-index:1000;pointer-events:none;text-align:center;white-space:nowrap;
+  font-family:"Raleway",sans-serif;font-size:2.1vw;letter-spacing:.55em;text-transform:uppercase;
+  color:rgba(210,175,80,.92);text-shadow:0 2px 24px rgba(0,0,0,.9);
+  -webkit-animation:tl-anim 31.5s ease forwards;animation:tl-anim 31.5s ease forwards}
+@-webkit-keyframes tl-anim{
+  0%,18%{opacity:0;-webkit-transform:translateX(-50%) translateY(12px);transform:translateX(-50%) translateY(12px)}
+  32%{opacity:1;-webkit-transform:translateX(-50%) translateY(0);transform:translateX(-50%) translateY(0)}
+  78%{opacity:1;-webkit-transform:translateX(-50%) translateY(0);transform:translateX(-50%) translateY(0)}
+  100%{opacity:0;-webkit-transform:translateX(-50%) translateY(-6px);transform:translateX(-50%) translateY(-6px)}}
+@keyframes tl-anim{
+  0%,18%{opacity:0;transform:translateX(-50%) translateY(12px)}
+  32%{opacity:1;transform:translateX(-50%) translateY(0)}
+  78%{opacity:1;transform:translateX(-50%) translateY(0)}
+  100%{opacity:0;transform:translateX(-50%) translateY(-6px)}}
 </style>
 </head>
 <body>
@@ -281,7 +324,8 @@ const SLIDES=[
         {n:"Grill Fish",nr:"25",p:"15",d:"Gegrillter Fisch · Pommes oder Brot · Salat",img:"Grill_Fish.webp",e:"🐟",bgsz:"110%"},
       ]},
     ]
-  },
+  },,
+  {title:"Watan Kabab",ms:30000,sections:[],logo:true}
 ];
 
 const stage=document.getElementById('stage');
@@ -289,6 +333,7 @@ const rail=document.getElementById('rail');
 const boardTitle=document.getElementById('boardTitle');
 
 SLIDES.forEach(sl=>{
+  if(sl.logo){stage.insertAdjacentHTML('beforeend',`<section class="slide"></section>`);rail.insertAdjacentHTML('beforeend','<div class="seg"><span class="fill"></span></div>');return;}
   let globalIdx=0;
   const html=sl.sections.map(sec=>{
     const cards=sec.items.map(d=>{
@@ -361,6 +406,16 @@ function show(n){
   fill.style.animation=`prog ${ms}ms linear forwards`;
   segs[next].classList.add('on');
   i=next;
+  if(SLIDES[next].logo){
+    ['logoOverlay','logoWrap','logoTagline'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(!el)return;
+      el.style.display='';
+      el.style.animation='none';
+      void el.offsetWidth;
+      el.style.animation='';
+    });
+  }
 }
 
 let timer=null;
@@ -428,5 +483,8 @@ addEventListener('keydown',e=>{
   document.addEventListener('webkitfullscreenchange',function(){if(!document.webkitFullscreenElement)setTimeout(tryFS,800);});
 })();
 setInterval(function(){location.reload();},300000);
+<div class="logo-overlay" id="logoOverlay"></div>
+<div class="logo-wrap" id="logoWrap"><img src="images/watan_logo_v4.png" alt="Watan Kabab"></div>
+<div class="logo-tagline" id="logoTagline">Authentic Afghan Charcoal Grill</div>
 </script></body>
 </html>
