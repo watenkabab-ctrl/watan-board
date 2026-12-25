@@ -302,12 +302,23 @@ body{font-family:"Raleway",system-ui,sans-serif;color:var(--cream);cursor:none;
   <footer class="rail" id="rail"></footer>
 </div>
 <div class="vignette"></div>
-<div class="logo-overlay"></div>
-<div class="logo-wrap"><img src="images/watan_logo_nobg.png" alt="Watan Kabab"></div>
-<div class="logo-tagline">Authentic Afghan Charcoal Grill</div>
+<div class="logo-overlay" id="logoOverlay"></div>
+<div class="logo-wrap" id="logoWrap"><img src="images/watan_logo_nobg.png" alt="Watan Kabab"></div>
+<div class="logo-tagline" id="logoTagline">Authentic Afghan Charcoal Grill</div>
+<script>
+(function(){
+  if(sessionStorage.getItem('wk_intro')){
+    ['logoOverlay','logoWrap','logoTagline'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el){el.style.display='none';}
+    });
+  } else {
+    sessionStorage.setItem('wk_intro','1');
+  }
+})();
+</script>
 <script>
 const SLIDES=[
-  {title:"Watan Kabab",ms:10000,items:[]},
   {title:"Grill Gerichte",star:"✦",ms:30000,items:[
     {n:"Chicken Wings Kebab",p:"13",d:"Marinierte Flügel · Knoblauch-Joghurt",img:"Chicken_Wings_Kebab_pr1.webp"},
     {n:"Chicken Tikka Kebab",p:"13,99",d:"Tandoor · Basmati-Reis · Beilagen",img:"Chicken_Tikka_Kebab_pr1.webp"},
