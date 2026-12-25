@@ -209,36 +209,36 @@ body{font-family:"Raleway",system-ui,sans-serif;color:var(--cream);cursor:none;
 /* ── LOGO INTRO ── */
 .logo-overlay{position:fixed;inset:0;z-index:998;pointer-events:none;
   background:radial-gradient(ellipse at center,rgba(0,0,0,.72) 0%,rgba(0,0,0,.88) 100%);
-  -webkit-animation:ov-fade 31.5s ease forwards;animation:ov-fade 31.5s ease forwards}
-@-webkit-keyframes ov-fade{0%{opacity:0}6%{opacity:1}80%{opacity:1}100%{opacity:0}}
-@keyframes ov-fade{0%{opacity:0}6%{opacity:1}80%{opacity:1}100%{opacity:0}}
+  -webkit-animation:ov-fade 6s ease forwards;animation:ov-fade 6s ease forwards}
+@-webkit-keyframes ov-fade{0%{opacity:0}18%{opacity:1}78%{opacity:1}100%{opacity:0}}
+@keyframes ov-fade{0%{opacity:0}18%{opacity:1}78%{opacity:1}100%{opacity:0}}
 .logo-wrap{position:fixed;top:50%;left:50%;z-index:1000;pointer-events:none;
   -webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);
-  -webkit-animation:lw-anim 31.5s cubic-bezier(.22,1,.36,1) forwards;animation:lw-anim 31.5s cubic-bezier(.22,1,.36,1) forwards}
+  -webkit-animation:lw-anim 6s cubic-bezier(.22,1,.36,1) forwards;animation:lw-anim 6s cubic-bezier(.22,1,.36,1) forwards}
 @-webkit-keyframes lw-anim{
-  0%{opacity:0;-webkit-transform:translate(-50%,-50%) scale(.72);transform:translate(-50%,-50%) scale(.72)}
-  9%{opacity:1;-webkit-transform:translate(-50%,-50%) scale(1.03);transform:translate(-50%,-50%) scale(1.03)}
-  16%{opacity:1;-webkit-transform:translate(-50%,-50%) scale(1);transform:translate(-50%,-50%) scale(1)}
+  0%{opacity:0;-webkit-transform:translate(-50%,-50%) scale(.80);transform:translate(-50%,-50%) scale(.80)}
+  18%{opacity:1;-webkit-transform:translate(-50%,-50%) scale(1.02);transform:translate(-50%,-50%) scale(1.02)}
+  25%{opacity:1;-webkit-transform:translate(-50%,-50%) scale(1);transform:translate(-50%,-50%) scale(1)}
   78%{opacity:1;-webkit-transform:translate(-50%,-50%) scale(1);transform:translate(-50%,-50%) scale(1)}
-  100%{opacity:0;-webkit-transform:translate(-50%,-50%) scale(.96);transform:translate(-50%,-50%) scale(.96)}}
+  100%{opacity:0;-webkit-transform:translate(-50%,-50%) scale(.97);transform:translate(-50%,-50%) scale(.97)}}
 @keyframes lw-anim{
-  0%{opacity:0;transform:translate(-50%,-50%) scale(.72)}
-  9%{opacity:1;transform:translate(-50%,-50%) scale(1.03)}
-  16%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.80)}
+  18%{opacity:1;transform:translate(-50%,-50%) scale(1.02)}
+  25%{opacity:1;transform:translate(-50%,-50%) scale(1)}
   78%{opacity:1;transform:translate(-50%,-50%) scale(1)}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(.96)}}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(.97)}}
 .logo-wrap img{display:block;width:70vmin;
   filter:drop-shadow(0 0 80px rgba(210,165,50,.5)) drop-shadow(0 8px 60px rgba(0,0,0,.95))}
 .logo-wrap::after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;
   background:linear-gradient(105deg,transparent 30%,rgba(255,230,120,.18) 50%,transparent 70%);
-  -webkit-animation:shine 31.5s ease forwards;animation:shine 31.5s ease forwards;pointer-events:none}
+  -webkit-animation:shine 6s ease forwards;animation:shine 6s ease forwards;pointer-events:none}
 @-webkit-keyframes shine{0%,14%{left:-100%}35%{left:150%}100%{left:150%}}
 @keyframes shine{0%,14%{left:-100%}35%{left:150%}100%{left:150%}}
 .logo-tagline{position:fixed;bottom:12vh;left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);
   z-index:1000;pointer-events:none;text-align:center;white-space:nowrap;
   font-family:"Raleway",sans-serif;font-size:2.1vw;letter-spacing:.55em;text-transform:uppercase;
   color:rgba(210,175,80,.92);text-shadow:0 2px 24px rgba(0,0,0,.9);
-  -webkit-animation:tl-anim 31.5s ease forwards;animation:tl-anim 31.5s ease forwards}
+  -webkit-animation:tl-anim 6s ease forwards;animation:tl-anim 6s ease forwards}
 @-webkit-keyframes tl-anim{
   0%,18%{opacity:0;-webkit-transform:translateX(-50%) translateY(12px);transform:translateX(-50%) translateY(12px)}
   32%{opacity:1;-webkit-transform:translateX(-50%) translateY(0);transform:translateX(-50%) translateY(0)}
@@ -312,8 +312,7 @@ const SLIDES=[
         {n:"mit Gemüse",nr:"39",p:"13",d:"Paprika · Champignons · Zwiebeln · Oliven",img:"Pizza_mit_Gemuese_v1.png",e:"🍕",imgsz:1.8},
       ]},
     ]
-  },,
-  {title:"Watan Kabab",ms:30000,sections:[],logo:true}
+  },
 ];
 
 const stage=document.getElementById('stage'),rail=document.getElementById('rail');
@@ -394,16 +393,7 @@ function show(n){
   fill.style.animation=`prog ${ms}ms linear forwards`;
   segs[next].classList.add('on');
   i=next;
-  if(SLIDES[next].logo){
-    ['logoOverlay','logoWrap','logoTagline'].forEach(function(id){
-      var el=document.getElementById(id);
-      if(!el)return;
-      el.style.display='';
-      el.style.animation='none';
-      void el.offsetWidth;
-      el.style.animation='';
-    });
-  }
+
   clearTimeout(leaveT);leaveT=setTimeout(()=>slides.forEach(s=>{if(!s.classList.contains('on'))s.classList.remove('leaving');}),1400);
 }
 
@@ -477,5 +467,18 @@ setInterval(function(){location.reload();},300000);
 <div class="logo-overlay" id="logoOverlay"></div>
 <div class="logo-wrap" id="logoWrap"><img src="images/watan_logo_v4.png" alt="Watan Kabab"></div>
 <div class="logo-tagline" id="logoTagline">Authentic Afghan Charcoal Grill</div>
+
+function triggerLogo(){
+  ['logoOverlay','logoWrap','logoTagline'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(!el)return;
+    el.style.display='';
+    el.style.animation='none';
+    void el.offsetWidth;
+    el.style.animation='';
+  });
+}
+setTimeout(triggerLogo,1500);
+setInterval(triggerLogo,300000);
 </script></body>
 </html>
