@@ -141,10 +141,11 @@ body{font-family:"Raleway",system-ui,sans-serif;color:var(--cream);cursor:none;
 
 /* ── ITEM ── */
 .item{display:flex;flex-direction:column;min-width:0;min-height:0;padding:0;
-  background:rgba(20,8,0,.35);
-  border:1px solid rgba(255,200,100,.28);
-  border-radius:1.2vw;overflow:hidden;
-  box-shadow:0 4px 16px rgba(0,0,0,.25);
+  background:linear-gradient(160deg,rgba(50,18,2,.28) 0%,rgba(10,3,0,.55) 100%);
+  border:1px solid rgba(210,165,55,.12);
+  border-top:1px solid rgba(228,185,75,.26);
+  border-radius:1.6vw;overflow:hidden;
+  box-shadow:0 8px 36px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,215,100,.08);
   position:relative;--imgsz:1.42}
 .slide.on .item{
   -webkit-animation:enter var(--edur,1.1s) var(--een,cubic-bezier(.22,1,.36,1)) both;
@@ -174,8 +175,9 @@ body{font-family:"Raleway",system-ui,sans-serif;color:var(--cream);cursor:none;
 
 /* ── INFO PANEL ── */
 .item .info{flex:0 0 auto;padding:1.1vh 1.1vw 1.2vh;
-  background:linear-gradient(180deg,rgba(4,1,0,.0) 0%,rgba(4,1,0,.72) 20%,rgba(4,1,0,.85) 100%);
-  border-top:1px solid rgba(200,146,42,.3);
+  background:linear-gradient(180deg,rgba(3,1,0,.0) 0%,rgba(3,1,0,.88) 20%,rgba(3,1,0,.97) 100%);
+  border-top:none;
+  box-shadow:inset 0 1px 0 rgba(210,160,50,.24);
   position:relative}
 .item .info::before{content:"";position:absolute;top:0;left:1.1vw;right:1.1vw;height:1px;
   background:linear-gradient(90deg,transparent,rgba(232,184,74,.5),transparent)}
@@ -184,17 +186,17 @@ body{font-family:"Raleway",system-ui,sans-serif;color:var(--cream);cursor:none;
   text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   text-shadow:0 1px 6px rgba(0,0,0,1)}
-.item .desc{font-family:"Raleway",sans-serif;font-size:.95vw;color:#D4AF70;line-height:1.3;margin-top:.3vh;
-  letter-spacing:.07em;text-transform:uppercase;font-weight:600;
+.item .desc{font-family:"Raleway",sans-serif;font-size:.86vw;color:rgba(195,158,72,.78);line-height:1.3;margin-top:.28vh;
+  letter-spacing:.12em;text-transform:uppercase;font-weight:500;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .item .bot{display:flex;align-items:center;justify-content:space-between;margin-top:.4vh;gap:.4vw}
 .item .pr{font-family:"Lora",serif;font-weight:900;font-size:2.8vw;line-height:1.1;overflow:visible;
-  background:linear-gradient(135deg,#C8922A 0%,#FFE8A0 50%,#C8922A 100%);
+  background:linear-gradient(135deg,#D4972C 0%,#FFF2AA 42%,#E8A830 70%,#FFE890 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
   text-rendering:geometricPrecision}
-.item .pr .cur{font-size:.6em;font-weight:600;vertical-align:.15em;margin-left:.05em;
-  -webkit-text-fill-color:rgba(200,146,42,.9)}
+.item .pr .cur{font-size:.58em;font-weight:700;vertical-align:.18em;margin-left:.06em;
+  -webkit-text-fill-color:rgba(210,155,45,.85)}
 
 /* ── FOOTER / PROGRESS RAIL ── */
 .ft{flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:2vw;
