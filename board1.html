@@ -90,13 +90,13 @@ body{font-family:"Raleway",system-ui,sans-serif;color:var(--cream);cursor:none;
 /* ── LOGO INTRO ── */
 .logo-overlay{position:fixed;inset:0;z-index:998;pointer-events:none;
   background:radial-gradient(ellipse at center,rgba(0,0,0,.72) 0%,rgba(0,0,0,.88) 100%);
-  -webkit-animation:ov-fade 6.2s ease forwards;animation:ov-fade 6.2s ease forwards}
+  -webkit-animation:ov-fade 11.5s ease forwards;animation:ov-fade 11.5s ease forwards}
 @-webkit-keyframes ov-fade{0%{opacity:0}6%{opacity:1}80%{opacity:1}100%{opacity:0}}
 @keyframes ov-fade{0%{opacity:0}6%{opacity:1}80%{opacity:1}100%{opacity:0}}
 
 .logo-wrap{position:fixed;top:50%;left:50%;z-index:1000;pointer-events:none;
   -webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);
-  -webkit-animation:lw-anim 6.2s cubic-bezier(.22,1,.36,1) forwards;animation:lw-anim 6.2s cubic-bezier(.22,1,.36,1) forwards}
+  -webkit-animation:lw-anim 11.5s cubic-bezier(.22,1,.36,1) forwards;animation:lw-anim 11.5s cubic-bezier(.22,1,.36,1) forwards}
 @-webkit-keyframes lw-anim{
   0%{opacity:0;-webkit-transform:translate(-50%,-50%) scale(.72);transform:translate(-50%,-50%) scale(.72)}
   9%{opacity:1;-webkit-transform:translate(-50%,-50%) scale(1.03);transform:translate(-50%,-50%) scale(1.03)}
@@ -115,7 +115,7 @@ body{font-family:"Raleway",system-ui,sans-serif;color:var(--cream);cursor:none;
 
 .logo-wrap::after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;
   background:linear-gradient(105deg,transparent 30%,rgba(255,230,120,.18) 50%,transparent 70%);
-  -webkit-animation:shine 6.2s ease forwards;animation:shine 6.2s ease forwards;pointer-events:none}
+  -webkit-animation:shine 11.5s ease forwards;animation:shine 11.5s ease forwards;pointer-events:none}
 @-webkit-keyframes shine{0%,14%{left:-100%}35%{left:150%}100%{left:150%}}
 @keyframes shine{0%,14%{left:-100%}35%{left:150%}100%{left:150%}}
 
@@ -123,7 +123,7 @@ body{font-family:"Raleway",system-ui,sans-serif;color:var(--cream);cursor:none;
   z-index:1000;pointer-events:none;text-align:center;white-space:nowrap;
   font-family:"Raleway",sans-serif;font-size:2.1vw;letter-spacing:.55em;text-transform:uppercase;
   color:rgba(210,175,80,.92);text-shadow:0 2px 24px rgba(0,0,0,.9);
-  -webkit-animation:tl-anim 6.2s ease forwards;animation:tl-anim 6.2s ease forwards}
+  -webkit-animation:tl-anim 11.5s ease forwards;animation:tl-anim 11.5s ease forwards}
 @-webkit-keyframes tl-anim{
   0%,18%{opacity:0;-webkit-transform:translateX(-50%) translateY(12px);transform:translateX(-50%) translateY(12px)}
   32%{opacity:1;-webkit-transform:translateX(-50%) translateY(0);transform:translateX(-50%) translateY(0)}
@@ -307,7 +307,7 @@ body{font-family:"Raleway",system-ui,sans-serif;color:var(--cream);cursor:none;
 <div class="logo-tagline">Authentic Afghan Charcoal Grill</div>
 <script>
 const SLIDES=[
-  {title:"Watan Kabab",ms:5000,items:[]},
+  {title:"Watan Kabab",ms:10000,items:[]},
   {title:"Grill Gerichte",star:"✦",ms:30000,items:[
     {n:"Chicken Wings Kebab",p:"13",d:"Marinierte Flügel · Knoblauch-Joghurt",img:"Chicken_Wings_Kebab_pr1.webp"},
     {n:"Chicken Tikka Kebab",p:"13,99",d:"Tandoor · Basmati-Reis · Beilagen",img:"Chicken_Tikka_Kebab_pr1.webp"},
