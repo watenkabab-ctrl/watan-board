@@ -464,10 +464,10 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
   document.addEventListener('webkitfullscreenchange',function(){if(!document.webkitFullscreenElement)setTimeout(tryFS,800);});
 })();
 setInterval(function(){location.reload();},300000);
+</script>
 <div class="logo-overlay" id="logoOverlay"></div>
 <div class="logo-wrap" id="logoWrap"><img src="images/watan_logo_v4.png" alt="Watan Kabab"></div>
-
-
+<script>
 function triggerLogo(){
   ['logoOverlay','logoWrap','logoTagline'].forEach(function(id){
     var el=document.getElementById(id);
