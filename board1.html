@@ -306,19 +306,8 @@ body{font-family:"Raleway",system-ui,sans-serif;color:var(--cream);cursor:none;
 <div class="logo-wrap" id="logoWrap"><img src="images/watan_logo_nobg.png" alt="Watan Kabab"></div>
 <div class="logo-tagline" id="logoTagline">Authentic Afghan Charcoal Grill</div>
 <script>
-(function(){
-  if(sessionStorage.getItem('wk_intro')){
-    ['logoOverlay','logoWrap','logoTagline'].forEach(function(id){
-      var el=document.getElementById(id);
-      if(el){el.style.display='none';}
-    });
-  } else {
-    sessionStorage.setItem('wk_intro','1');
-  }
-})();
-</script>
-<script>
 const SLIDES=[
+  {title:"Watan Kabab",ms:11000,items:[],logo:true},
   {title:"Grill Gerichte",star:"✦",ms:30000,items:[
     {n:"Chicken Wings Kebab",p:"13",d:"Marinierte Flügel · Knoblauch-Joghurt",img:"Chicken_Wings_Kebab_pr1.webp"},
     {n:"Chicken Tikka Kebab",p:"13,99",d:"Tandoor · Basmati-Reis · Beilagen",img:"Chicken_Tikka_Kebab_pr1.webp"},
@@ -441,6 +430,16 @@ function show(n){
   fill.style.animation='none';void fill.offsetWidth;
   fill.style.animation=`prog ${ms}ms linear forwards`;
   segs[next].classList.add('on');i=next;
+  if(SLIDES[next].logo){
+    ['logoOverlay','logoWrap','logoTagline'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(!el)return;
+      el.style.display='';
+      el.style.animation='none';
+      void el.offsetWidth;
+      el.style.animation='';
+    });
+  }
 }
 let timer=null;
 function scheduleNext(){
